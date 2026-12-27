@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Patient Tracker</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #dce4ee;
+      --text: #0f233c;
+      --muted: #586c85;
+      --primary: #003876;
+      --gold: #c89b26;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 28px 26px;
+      box-shadow: 0 4px 18px rgba(15, 35, 60, 0.06);
+    }
+    h1 { margin: 0 0 6px; color: var(--primary); font-size: 1.5rem; }
+    h2 { margin: 22px 0 8px; color: var(--primary); font-size: 1.08rem; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    p, li { font-size: 0.94rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 18px; }
+    .badge {
+      display: inline-block;
+      background: #e9f2fc;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid #c7d9ee;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Patient Tracker Extension &amp; Companion Web App</span>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Last updated: December 27, 2026</p>
+
+    <p>
+      <strong>Patient Tracker</strong> is a personal clinical workflow organizer that helps clinicians track thyroid RFA preparation steps, lab/pathology follow-ups, and recurring patient check-up reminders in a browser side panel.
+    </p>
+
+    <h2>1. Zero Developer-Owned Data Collection</h2>
+    <p>
+      The developer of Patient Tracker does <strong>not</strong> operate any central database, does <strong>not</strong> collect analytics or telemetry, does <strong>not</strong> track browsing history, and does <strong>not</strong> sell or share any user or clinical data with third parties.
+    </p>
+
+    <h2>2. What Data Is Stored &amp; Where</h2>
+    <ul>
+      <li><strong>Browser Local Storage:</strong> Cached patient task records and an offline retry queue are stored locally on your device so the extension opens instantly and works reliably across intermittent connections.</li>
+      <li><strong>Browser Sync Storage:</strong> Your extension configuration (your personal Apps Script endpoint URL, personal access token, clinician display name, and sync preferences) is stored using browser profile sync (Microsoft Edge / Google Chrome Sync) solely so your settings follow you across your own signed-in computers. In the phone web app, the same configuration is stored only in that phone's browser storage.</li>
+      <li><strong>User-Owned Cloud Storage (Optional):</strong> When you configure your own private Google Apps Script Web App backed by your private Google Sheet, patient task records are transmitted directly over HTTPS between your browser and your own Google account. You retain 100% ownership and control over that spreadsheet and can delete or export it at any time.</li>
+      <li><strong>User-Owned Google Calendar (Optional):</strong> Your own Google Apps Script backend may create, update, or delete reminder events in your own Google Calendar when you enable Calendar sync.</li>
+    </ul>
+
+    <h2>3. Optional Integrations &amp; On-Demand Page Capture</h2>
+    <ul>
+      <li><strong>Active Tab Capture (On-Demand Only):</strong> Patient Tracker never reads web pages in the background. It reads visible text from the active tab <em>only</em> when you explicitly click the "EForm" capture button (which prompts you once for permission on that specific site) or use the right-click context menu on text you manually highlighted.</li>
+      <li><strong>Image OCR (On-Device):</strong> Images you choose or paste are read locally in your browser and are never uploaded.</li>
+      <li><strong>Optional Todoist Import:</strong> If you choose to import existing tasks from Todoist, your browser connects directly to <code>https://api.todoist.com</code> using the personal Todoist API token you enter. The Todoist token is used in memory for the import and is never stored on any external server.</li>
+      <li><strong>Optional Procedure Scheduler Sync:</strong> If you configure a procedure scheduling endpoint, only the booking fields you confirm in the booking dialog are sent to that endpoint.</li>
+    </ul>
+
+    <h2>4. Data Retention, Export &amp; Deletion</h2>
+    <p>
+      You can export a full JSON backup of your records at any time from Settings, delete individual records (archived in your own spreadsheet's trash tab), or remove all local browser data by uninstalling the extension or clearing site data.
+    </p>
+
+    <h2>5. Contact</h2>
+    <p>
+      For privacy questions or support regarding Patient Tracker, contact: <a href="mailto:bladels94@gmail.com">bladels94@gmail.com</a>.
+    </p>
+  </main>
+</body>
+</html>
