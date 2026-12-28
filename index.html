@@ -53,7 +53,7 @@
   <main>
     <span class="badge">Patient Tracker Extension &amp; Companion Web App</span>
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: December 27, 2026</p>
+    <p class="meta">Last updated: December 28, 2026</p>
 
     <p>
       <strong>Patient Tracker</strong> is a personal clinical workflow organizer that helps clinicians track thyroid RFA preparation steps, lab/pathology follow-ups, and recurring patient check-up reminders in a browser side panel.
@@ -74,6 +74,7 @@
 
     <h2>3. Optional Integrations &amp; On-Demand Page Capture</h2>
     <ul>
+      <li><strong>Outlook Calendar Hand-off (Optional, Off by Default):</strong> On a computer that cannot reach Google, you can turn on "Outlook" mode in Settings. When you then save a patient, the extension asks once for permission on https://outlook.live.com, opens a new-event form in your own Outlook calendar and fills in the full patient record you entered. Nothing is saved until you press Save in Outlook. If you publish that calendar and give its link to your own Google Apps Script, your script reads the calendar and adds the records to your own Google Sheet. Anyone who has a published calendar link can read that calendar, so keep the link private.</li>
       <li><strong>Active Tab Capture (On-Demand Only):</strong> Patient Tracker never reads web pages in the background. It reads visible text from the active tab <em>only</em> when you explicitly click the "EForm" capture button (which prompts you once for permission on that specific site) or use the right-click context menu on text you manually highlighted.</li>
       <li><strong>Image OCR (On-Device):</strong> Images you choose or paste are read locally in your browser and are never uploaded.</li>
       <li><strong>Optional Todoist Import:</strong> If you choose to import existing tasks from Todoist, your browser connects directly to <code>https://api.todoist.com</code> using the personal Todoist API token you enter. The Todoist token is used in memory for the import and is never stored on any external server.</li>
