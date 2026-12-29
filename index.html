@@ -53,37 +53,36 @@
   <main>
     <span class="badge">Patient Tracker Extension &amp; Companion Web App</span>
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: December 28, 2026</p>
+    <p class="meta">Last updated: December 29, 2026</p>
 
     <p>
       <strong>Patient Tracker</strong> is a personal clinical workflow organizer that helps clinicians track thyroid RFA preparation steps, lab/pathology follow-ups, and recurring patient check-up reminders in a browser side panel.
     </p>
 
-    <h2>1. Zero Developer-Owned Data Collection</h2>
+    <h2>1. No Analytics, No Tracking, No Selling of Data</h2>
     <p>
-      The developer of Patient Tracker does <strong>not</strong> operate any central database, does <strong>not</strong> collect analytics or telemetry, does <strong>not</strong> track browsing history, and does <strong>not</strong> sell or share any user or clinical data with third parties.
+      Patient Tracker has no shared or public database. It does <strong>not</strong> collect analytics or telemetry, does <strong>not</strong> track browsing history, and does <strong>not</strong> sell user or clinical data or share it with advertisers or data brokers. Optional sync uses the private server described in section 2.
     </p>
 
     <h2>2. What Data Is Stored &amp; Where</h2>
     <ul>
       <li><strong>Browser Local Storage:</strong> Cached patient task records and an offline retry queue are stored locally on your device so the extension opens instantly and works reliably across intermittent connections.</li>
-      <li><strong>Browser Sync Storage:</strong> Your extension configuration (your personal Apps Script endpoint URL, personal access token, clinician display name, and sync preferences) is stored using browser profile sync (Microsoft Edge / Google Chrome Sync) solely so your settings follow you across your own signed-in computers. In the phone web app, the same configuration is stored only in that phone's browser storage.</li>
-      <li><strong>User-Owned Cloud Storage (Optional):</strong> When you configure your own private Google Apps Script Web App backed by your private Google Sheet, patient task records are transmitted directly over HTTPS between your browser and your own Google account. You retain 100% ownership and control over that spreadsheet and can delete or export it at any time.</li>
-      <li><strong>User-Owned Google Calendar (Optional):</strong> Your own Google Apps Script backend may create, update, or delete reminder events in your own Google Calendar when you enable Calendar sync.</li>
+      <li><strong>Browser Sync Storage:</strong> Your extension configuration (your sync server address, personal access token, clinician display name, and sync preferences) is stored using browser profile sync (Microsoft Edge / Google Chrome Sync) solely so your settings follow you across your own signed-in computers. In the phone web app, the same configuration is stored only in that phone's browser storage.</li>
+      <li><strong>Private Cloud Storage (Optional):</strong> When you enter a personal access token, patient task records are transmitted over HTTPS to the private sync server that the developer, a clinician, runs for their own practice on Cloudflare Workers, and are stored in a Cloudflare D1 database in the developer's own Cloudflare account. Every request must carry the access token. Edits and deletions are kept in an audit log and a trash table in the same database so mistakes can be undone. Without a token, no patient records are sent to this server.</li>
+      <li><strong>Private Calendar Feed (Optional):</strong> The sync server offers a private .ics link with your reminder dates. If you subscribe to it in Google Calendar, Apple Calendar or another calendar service, that service downloads the reminders, including patient names. Anyone who has the link can read it, so keep it private.</li>
     </ul>
 
     <h2>3. Optional Integrations &amp; On-Demand Page Capture</h2>
     <ul>
-      <li><strong>Outlook Calendar Hand-off (Optional, Off by Default):</strong> On a computer that cannot reach Google, you can turn on "Outlook" mode in Settings. When you then save a patient, the extension asks once for permission on https://outlook.live.com, opens a new-event form in your own Outlook calendar and fills in the full patient record you entered. Nothing is saved until you press Save in Outlook. If you publish that calendar and give its link to your own Google Apps Script, your script reads the calendar and adds the records to your own Google Sheet. Anyone who has a published calendar link can read that calendar, so keep the link private.</li>
       <li><strong>Active Tab Capture (On-Demand Only):</strong> Patient Tracker never reads web pages in the background. It reads visible text from the active tab <em>only</em> when you explicitly click the "EForm" capture button (which prompts you once for permission on that specific site) or use the right-click context menu on text you manually highlighted.</li>
       <li><strong>Image OCR (On-Device):</strong> Images you choose or paste are read locally in your browser and are never uploaded.</li>
       <li><strong>Optional Todoist Import:</strong> If you choose to import existing tasks from Todoist, your browser connects directly to <code>https://api.todoist.com</code> using the personal Todoist API token you enter. The Todoist token is used in memory for the import and is never stored on any external server.</li>
-      <li><strong>Optional Procedure Scheduler Sync:</strong> If you configure a procedure scheduling endpoint, only the booking fields you confirm in the booking dialog are sent to that endpoint.</li>
+      <li><strong>Procedure Schedule (With an Access Token Only):</strong> The app reads the department's procedure schedule from the same private server and can add your scheduled cases to your patient list. When you confirm a booking, the booking fields shown in the dialog are added to that shared schedule, which colleagues who have its link can view and edit.</li>
     </ul>
 
     <h2>4. Data Retention, Export &amp; Deletion</h2>
     <p>
-      You can export a full JSON backup of your records at any time from Settings, delete individual records (archived in your own spreadsheet's trash tab), or remove all local browser data by uninstalling the extension or clearing site data.
+      You can export a full JSON backup of your records at any time from Settings, delete individual records (a copy is kept in the database's trash table), or remove all local browser data by uninstalling the extension or clearing site data.
     </p>
 
     <h2>5. Contact</h2>
